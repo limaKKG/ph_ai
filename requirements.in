@@ -1,0 +1,13 @@
+playground==0.1.0
+rsl-rl-lib==3.1.2
+jax==0.6.2
+jaxlib==0.6.2
+torch==2.8.0
+torchvision==0.23.0
+mujoco==3.5.0
+mujoco-mjx==3.5.0
+numpy==2.2.6
+tensorboard==2.21.0
+psutil
+imageio
+imageio-ffmpeg

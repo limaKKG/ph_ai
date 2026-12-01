@@ -1,0 +1,14 @@
+{
+  "experiment": "box_target_weak",
+  "recorded_before_training": true,
+  "question": "Как снижение веса переноса куба влияет на награду и достижение цели?",
+  "parameter": "env_cfg.reward_config.scales.box_target",
+  "baseline_value": 8.0,
+  "experiment_value": 4.0,
+  "hypothesis": "Если уменьшить box_target с 8.0 до 4.0, финальный mean_reward снизится, а SR не превысит baseline: перенос куба будет приносить меньше награды относительно подхода к кубу и сохранения стартовой позы.",
+  "expected_mean_reward": "ниже baseline",
+  "expected_successes": "не больше baseline",
+  "evaluation_episodes": 10,
+  "success_threshold_m": 0.05,
+  "evaluation_seed": 42
+}
