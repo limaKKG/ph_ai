@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/Users/limakg/university/ph_ai/.venv/bin/python",
+    "-u",
+    "render.py",
+    "logs/box_target_strong"
+  ],
+  "elapsed_seconds": 13.114221041993005,
+  "returncode": 0,
+  "stop_reason": null,
+  "peak_rss_bytes": 1018478592,
+  "peak_sample_cpu_percent": 266.3989250919312,
+  "limits": {
+    "memory_gb": 1.5,
+    "cpu_percent": 100.0,
+    "timeout_min": 10.0
+  },
+  "samples": [
+    {
+      "seconds": 0.51,
+      "rss_bytes": 122830848,
+      "cpu_percent": 88.1,
+      "available_bytes": 3878305792,
+      "swap_growth_bytes": 0
+    },
+    {
+      "seconds": 10.71,
+      "rss_bytes": 764493824,
+      "cpu_percent": 133.9,
+      "available_bytes": 2959081472,
+      "swap_growth_bytes": 0
+    }
+  ]
+}

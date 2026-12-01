@@ -1,0 +1,20 @@
+{
+  "iteration": 1000,
+  "mean_reward": 644.0312475585938,
+  "mean_episode_length": 150.0,
+  "collect_seconds": 0.358767032623291,
+  "learn_seconds": 0.2214820384979248,
+  "elapsed_seconds": 420.8320005830028,
+  "learning_rate": 3.3750000000000014e-05,
+  "loss": {
+    "value": 280.00282764434814,
+    "surrogate": -0.011719877256837208,
+    "entropy": 13.144633620977402
+  },
+  "status": "completed",
+  "num_envs": 64,
+  "max_iters": 1001,
+  "transitions": 2562560,
+  "checkpoint": "model_1000.pt",
+  "total_seconds": 420.8532181250048
+}

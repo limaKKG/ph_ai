@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/Users/limakg/university/ph_ai/.venv/bin/python",
+    "-u",
+    "inference.py",
+    "--checkpoint",
+    "logs/num_envs_half/model_1000.pt",
+    "--episodes",
+    "10"
+  ],
+  "elapsed_seconds": 6.383900999993784,
+  "returncode": 0,
+  "stop_reason": null,
+  "peak_rss_bytes": 1051099136,
+  "peak_sample_cpu_percent": 275.20035744393454,
+  "limits": {
+    "memory_gb": 3,
+    "cpu_percent": 180,
+    "timeout_min": 40.0
+  },
+  "samples": [
+    {
+      "seconds": 0.51,
+      "rss_bytes": 195903488,
+      "cpu_percent": 84.9,
+      "available_bytes": 3510288384,
+      "swap_growth_bytes": 0
+    }
+  ]
+}

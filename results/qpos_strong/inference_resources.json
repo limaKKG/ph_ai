@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/limakg/university/ph_ai/.venv/bin/python",
+    "-u",
+    "inference.py",
+    "--checkpoint",
+    "logs/qpos_strong/model_1000.pt",
+    "--episodes",
+    "10"
+  ],
+  "elapsed_seconds": 25.344971415994223,
+  "returncode": 0,
+  "stop_reason": null,
+  "peak_rss_bytes": 2483601408,
+  "peak_sample_cpu_percent": 457.56289317699566,
+  "limits": {
+    "memory_gb": 3,
+    "cpu_percent": 180,
+    "timeout_min": 40.0
+  },
+  "samples": [
+    {
+      "seconds": 0.51,
+      "rss_bytes": 100827136,
+      "cpu_percent": 77.4,
+      "available_bytes": 3625025536,
+      "swap_growth_bytes": 0
+    },
+    {
+      "seconds": 10.88,
+      "rss_bytes": 1882619904,
+      "cpu_percent": 96.4,
+      "available_bytes": 2998697984,
+      "swap_growth_bytes": 545390592
+    },
+    {
+      "seconds": 21.29,
+      "rss_bytes": 1618034688,
+      "cpu_percent": 97.9,
+      "available_bytes": 3106979840,
+      "swap_growth_bytes": 501022720
+    }
+  ]
+}

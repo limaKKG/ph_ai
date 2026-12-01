@@ -1,0 +1,62 @@
+{
+  "experiments": 5,
+  "training_iterations_each": 1001,
+  "evaluation_episodes_each": 10,
+  "single_parameter_changes": true,
+  "same_training_source_hashes": true,
+  "same_dependency_versions": true,
+  "checkpoint_hashes_match_evaluation": true,
+  "success_rates_match_saved_trajectories": true,
+  "tensorboard_matches_jsonl": true,
+  "code_syntax": true,
+  "code_comments": 0,
+  "resource_guard_memory_stop": true,
+  "resource_guard_sigterm_cleanup": true,
+  "videos": {
+    "baseline": {
+      "frames": 750,
+      "fps": 25.0,
+      "size": [
+        640,
+        480
+      ],
+      "duration_seconds": 30.0
+    },
+    "box_target_strong": {
+      "frames": 750,
+      "fps": 25.0,
+      "size": [
+        640,
+        480
+      ],
+      "duration_seconds": 30.0
+    },
+    "box_target_weak": {
+      "frames": 750,
+      "fps": 25.0,
+      "size": [
+        640,
+        480
+      ],
+      "duration_seconds": 30.0
+    },
+    "num_envs_half": {
+      "frames": 750,
+      "fps": 25.0,
+      "size": [
+        640,
+        480
+      ],
+      "duration_seconds": 30.0
+    },
+    "qpos_strong": {
+      "frames": 750,
+      "fps": 25.0,
+      "size": [
+        640,
+        480
+      ],
+      "duration_seconds": 30.0
+    }
+  }
+}

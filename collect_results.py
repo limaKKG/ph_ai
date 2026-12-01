@@ -7,6 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
 
 from config import EXPERIMENTS
 
@@ -54,7 +55,7 @@ def main():
         for pattern in ("events.out.tfevents.*", "rollout.mp4", "episode_*.png"):
             for path in source.glob(pattern):
                 shutil.copy2(path, destination / path.name)
-        for suffix in ("resources", "inference_resources"):
+        for suffix in ("resources", "inference_resources", "render_resources"):
             path = Path("artifacts") / f"{experiment}_{suffix}.json"
             if path.exists():
                 shutil.copy2(path, destination / f"{suffix}.json")
@@ -80,6 +81,9 @@ def main():
         })
         metrics = [json.loads(line) for line in (source / "metrics.jsonl").read_text().splitlines()]
         rows = [row for row in metrics if row["mean_reward"] is not None]
+        events = EventAccumulator(str(source), size_guidance={"scalars": 0}).Reload().Scalars("Train/mean_reward")
+        if len(events) != len(rows) or any(event.step != row["iteration"] or not np.isclose(event.value, row["mean_reward"], rtol=1e-6) for event, row in zip(events, rows)):
+            raise ValueError(f"TensorBoard и журнал метрик различаются: {experiment}")
         x = np.array([row["iteration"] for row in rows])
         y = np.array([row["mean_reward"] for row in rows])
         ax.plot(x, y, color="#3267a8", alpha=0.25, linewidth=1)

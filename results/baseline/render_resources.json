@@ -1,0 +1,48 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-u",
+    "render.py",
+    "logs/baseline"
+  ],
+  "elapsed_seconds": 37.268315833003726,
+  "returncode": 0,
+  "stop_reason": null,
+  "peak_rss_bytes": 1048526848,
+  "peak_sample_cpu_percent": 105.8384368519925,
+  "limits": {
+    "memory_gb": 1.0,
+    "cpu_percent": 25.0,
+    "timeout_min": 10.0
+  },
+  "samples": [
+    {
+      "seconds": 0.57,
+      "rss_bytes": 45907968,
+      "cpu_percent": 27.4,
+      "available_bytes": 3121790976,
+      "swap_growth_bytes": 0
+    },
+    {
+      "seconds": 10.95,
+      "rss_bytes": 729808896,
+      "cpu_percent": 15.8,
+      "available_bytes": 2576744448,
+      "swap_growth_bytes": 0
+    },
+    {
+      "seconds": 21.71,
+      "rss_bytes": 560578560,
+      "cpu_percent": 51.4,
+      "available_bytes": 2775121920,
+      "swap_growth_bytes": 165740544
+    },
+    {
+      "seconds": 33.48,
+      "rss_bytes": 546832384,
+      "cpu_percent": 36.6,
+      "available_bytes": 3530113024,
+      "swap_growth_bytes": 279117824
+    }
+  ]
+}
