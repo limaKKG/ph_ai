@@ -1,5 +1,9 @@
 playground==0.1.0
-rsl-rl-lib==3.1.2
+rsl-rl-lib==5.0.0
+brax==0.12.5
+flax==0.10.7
+optax==0.2.5
+orbax-checkpoint==0.11.26
 jax==0.6.2
 jaxlib==0.6.2
 torch==2.8.0
