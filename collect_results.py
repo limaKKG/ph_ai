@@ -31,11 +31,22 @@ def main():
             raise ValueError(f"Некорректный протокол оценки: {experiment}")
         if evaluation["checkpoint_sha256"] != hashlib.sha256(checkpoint.read_bytes()).hexdigest():
             raise ValueError(f"Оценён другой checkpoint: {experiment}")
+        with np.load(source / "trajectories.npz") as trajectories:
+            for episode, row in enumerate(evaluation["per_episode"]):
+                states = trajectories[f"qpos_{episode}"]
+                target = trajectories[f"target_{episode}"]
+                distance = float(np.linalg.norm(states[-1, 9:12] - target))
+                if not np.isfinite(states).all() or not np.isclose(distance, row["final_distance_m"], atol=1e-6) or bool(distance < 0.05) != row["success"] or len(states) != row["steps"] or row["seed"] != 42 + episode:
+                    raise ValueError(f"Метрики не совпадают с траекторией: {experiment}, эпизод {episode + 1}")
+        if len(evaluation["per_episode"]) != 10 or evaluation["successes"] != sum(row["success"] for row in evaluation["per_episode"]):
+            raise ValueError(f"Неверный подсчёт SR: {experiment}")
         expected_env = json.loads(json.dumps(base_config["env"]))
         expected_env["reward_config"]["scales"].update(EXPERIMENTS[experiment].get("reward", {}))
         expected_count = int(base_config["num_envs"] * EXPERIMENTS[experiment].get("num_envs_factor", 1))
         if config["runner"] != base_config["runner"] or config["env"] != expected_env or config["num_envs"] != expected_count or config["seed"] != base_config["seed"]:
             raise ValueError(f"Нарушен принцип одного изменения: {experiment}")
+        if any(config[key] != base_config[key] for key in ("versions", "source_hashes", "device")):
+            raise ValueError(f"Между экспериментами изменилось окружение или код: {experiment}")
         destination = output / experiment
         destination.mkdir(exist_ok=True)
         for name in ("config.json", "result.json", "evaluation.json", "metrics.jsonl", "trajectories.npz", result["checkpoint"]):
@@ -82,6 +93,12 @@ def main():
     fig.savefig(output / "learning_curves.png", dpi=160)
     plt.close(fig)
     (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2) + "\n")
+    aborted = []
+    for path in sorted(Path("artifacts/aborted").glob("*/*_resources.json")):
+        resource = json.loads(path.read_text())
+        resource["attempt"] = path.parent.name
+        aborted.append(resource)
+    (output / "interrupted_attempts.json").write_text(json.dumps(aborted, indent=2) + "\n")
     print(json.dumps(summaries, ensure_ascii=False, indent=2))
 
 

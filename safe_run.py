@@ -12,6 +12,10 @@ import psutil
 from runtime import configure
 
 
+def interrupt(signum, frame):
+    raise KeyboardInterrupt
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--memory-gb", type=float, default=3)
@@ -31,8 +35,11 @@ def main():
     started = time.monotonic()
     initial_swap = psutil.swap_memory().used
     child = subprocess.Popen(command, start_new_session=True)
-    process = psutil.Process(child.pid)
-    process.nice(10)
+    try:
+        process = psutil.Process(child.pid)
+        process.nice(10)
+    except psutil.NoSuchProcess:
+        child.wait()
     peak_rss = 0
     peak_cpu = 0
     reason = None
@@ -40,12 +47,16 @@ def main():
     previous_time = started
     samples = []
     args.stats.parent.mkdir(parents=True, exist_ok=True)
+    signal.signal(signal.SIGTERM, interrupt)
     try:
         while child.poll() is None:
             time.sleep(0.5)
             if child.poll() is not None:
                 break
-            processes = [process] + process.children(recursive=True)
+            try:
+                processes = [process] + process.children(recursive=True)
+            except psutil.NoSuchProcess:
+                break
             rss = 0
             cpu_time = 0
             for item in processes:
@@ -75,17 +86,26 @@ def main():
                 break
             if cpu > args.cpu_percent:
                 pause = min(3, (cpu / args.cpu_percent - 1) * (now - previous_time))
-                os.killpg(child.pid, signal.SIGSTOP)
+                try:
+                    os.killpg(child.pid, signal.SIGSTOP)
+                except ProcessLookupError:
+                    break
                 time.sleep(pause)
-                os.killpg(child.pid, signal.SIGCONT)
+                try:
+                    os.killpg(child.pid, signal.SIGCONT)
+                except ProcessLookupError:
+                    break
             previous_time = now
             previous_cpu = cpu_time
     except KeyboardInterrupt:
         reason = "interrupted"
     finally:
         if child.poll() is None:
-            os.killpg(child.pid, signal.SIGCONT)
-            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                os.killpg(child.pid, signal.SIGCONT)
+                os.killpg(child.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
             try:
                 child.wait(timeout=10)
             except subprocess.TimeoutExpired:
